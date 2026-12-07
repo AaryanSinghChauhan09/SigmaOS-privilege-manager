@@ -1,4 +1,4 @@
-use sigmaos_privilege_manager::{PrivilegeManager, PrivilegeRule, PrivilegeLevel, CommandMatch};
+use sigmaos_privilege_manager::{CommandMatch, PrivilegeLevel, PrivilegeManager, PrivilegeRule};
 use std::path::PathBuf;
 use std::process;
 
@@ -76,7 +76,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let rules = manager.list_rules();
             println!("Privilege Rules:");
             for rule in rules {
-                println!("  {}: {} -> {:?} ({:?})", rule.id, rule.user, rule.command_match, rule.privilege_level);
+                println!(
+                    "  {}: {} -> {:?} ({:?})",
+                    rule.id, rule.user, rule.command_match, rule.privilege_level
+                );
             }
             Ok(())
         }
@@ -88,7 +91,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let rules = manager.list_rules_for_user(&args[2]);
             println!("Rules for user {}:", args[2]);
             for rule in rules {
-                println!("  {}: {:?} ({:?})", rule.id, rule.command_match, rule.privilege_level);
+                println!(
+                    "  {}: {:?} ({:?})",
+                    rule.id, rule.command_match, rule.privilege_level
+                );
             }
             Ok(())
         }
@@ -100,7 +106,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let rules = manager.list_rules_for_group(&args[2]);
             println!("Rules for group {}:", args[2]);
             for rule in rules {
-                println!("  {}: {:?} ({:?})", rule.id, rule.command_match, rule.privilege_level);
+                println!(
+                    "  {}: {:?} ({:?})",
+                    rule.id, rule.command_match, rule.privilege_level
+                );
             }
             Ok(())
         }

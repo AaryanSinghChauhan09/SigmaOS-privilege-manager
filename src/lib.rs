@@ -246,10 +246,7 @@ impl PrivilegeManager {
             PrivilegeConfigState::new()
         };
 
-        Ok(Self {
-            state,
-            state_path,
-        })
+        Ok(Self { state, state_path })
     }
 
     /// Saves the current state.
@@ -315,7 +312,12 @@ impl PrivilegeManager {
     }
 
     /// Checks if a user can execute a command.
-    pub fn can_execute(&self, user: &str, command: &str, groups: &[String]) -> Result<PrivilegeLevel, PrivilegeError> {
+    pub fn can_execute(
+        &self,
+        user: &str,
+        command: &str,
+        groups: &[String],
+    ) -> Result<PrivilegeLevel, PrivilegeError> {
         let mut highest_level = PrivilegeLevel::None;
         let mut found_rule = false;
 
@@ -356,7 +358,12 @@ impl PrivilegeManager {
     }
 
     /// Checks if a user needs password for a command.
-    pub fn needs_password(&self, user: &str, command: &str, groups: &[String]) -> Result<bool, PrivilegeError> {
+    pub fn needs_password(
+        &self,
+        user: &str,
+        command: &str,
+        groups: &[String],
+    ) -> Result<bool, PrivilegeError> {
         let level = self.can_execute(user, command, groups)?;
 
         // If privilege level is None, no password needed (but command will fail)
@@ -383,7 +390,12 @@ impl PrivilegeManager {
     }
 
     /// Logs a command execution.
-    pub fn log_command(&self, user: &str, command: &str, level: PrivilegeLevel) -> Result<(), PrivilegeError> {
+    pub fn log_command(
+        &self,
+        user: &str,
+        command: &str,
+        level: PrivilegeLevel,
+    ) -> Result<(), PrivilegeError> {
         if self.state.log_commands {
             // In a real implementation, this would write to a log file
             // For now, just return Ok
@@ -418,7 +430,10 @@ mod tests {
     fn test_privilege_level_parsing() {
         assert_eq!(PrivilegeLevel::from_str("none"), Some(PrivilegeLevel::None));
         assert_eq!(PrivilegeLevel::from_str("user"), Some(PrivilegeLevel::User));
-        assert_eq!(PrivilegeLevel::from_str("admin"), Some(PrivilegeLevel::Admin));
+        assert_eq!(
+            PrivilegeLevel::from_str("admin"),
+            Some(PrivilegeLevel::Admin)
+        );
         assert_eq!(PrivilegeLevel::from_str("root"), Some(PrivilegeLevel::Root));
         assert_eq!(PrivilegeLevel::from_str("invalid"), None);
     }
@@ -536,11 +551,15 @@ mod tests {
         manager.add_rule(rule).unwrap();
 
         // Test user with rule
-        let level = manager.can_execute("sigmaos", "/usr/bin/pacman", &[]).unwrap();
+        let level = manager
+            .can_execute("sigmaos", "/usr/bin/pacman", &[])
+            .unwrap();
         assert_eq!(level, PrivilegeLevel::Admin);
 
         // Test user without rule
-        let level = manager.can_execute("other", "/usr/bin/pacman", &[]).unwrap();
+        let level = manager
+            .can_execute("other", "/usr/bin/pacman", &[])
+            .unwrap();
         assert_eq!(level, PrivilegeLevel::User); // default
     }
 
@@ -559,11 +578,15 @@ mod tests {
         manager.add_rule(rule).unwrap();
 
         // Test nopasswd rule
-        let needs = manager.needs_password("sigmaos", "/usr/bin/pacman", &[]).unwrap();
+        let needs = manager
+            .needs_password("sigmaos", "/usr/bin/pacman", &[])
+            .unwrap();
         assert!(!needs);
 
         // Test command without rule
-        let needs = manager.needs_password("sigmaos", "/usr/bin/apt", &[]).unwrap();
+        let needs = manager
+            .needs_password("sigmaos", "/usr/bin/apt", &[])
+            .unwrap();
         assert!(needs); // default requires password
     }
 
@@ -582,11 +605,15 @@ mod tests {
         manager.add_rule(rule).unwrap();
 
         // Test group member
-        let level = manager.can_execute("sigmaos", "/usr/bin/systemctl", &["wheel".to_string()]).unwrap();
+        let level = manager
+            .can_execute("sigmaos", "/usr/bin/systemctl", &["wheel".to_string()])
+            .unwrap();
         assert_eq!(level, PrivilegeLevel::Admin);
 
         // Test non-group member
-        let level = manager.can_execute("sigmaos", "/usr/bin/systemctl", &["users".to_string()]).unwrap();
+        let level = manager
+            .can_execute("sigmaos", "/usr/bin/systemctl", &["users".to_string()])
+            .unwrap();
         assert_eq!(level, PrivilegeLevel::User); // default
     }
 }
