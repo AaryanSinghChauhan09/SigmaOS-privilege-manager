@@ -45,7 +45,7 @@ impl PrivilegeLevel {
     }
 
     /// Parses a privilege level from string.
-    pub fn from_str(s: &str) -> Option<Self> {
+    pub fn parse(s: &str) -> Option<Self> {
         match s.to_lowercase().as_str() {
             "none" => Some(PrivilegeLevel::None),
             "user" => Some(PrivilegeLevel::User),
@@ -392,9 +392,9 @@ impl PrivilegeManager {
     /// Logs a command execution.
     pub fn log_command(
         &self,
-        user: &str,
-        command: &str,
-        level: PrivilegeLevel,
+        _user: &str,
+        _command: &str,
+        _level: PrivilegeLevel,
     ) -> Result<(), PrivilegeError> {
         if self.state.log_commands {
             // In a real implementation, this would write to a log file
@@ -428,14 +428,14 @@ mod tests {
 
     #[test]
     fn test_privilege_level_parsing() {
-        assert_eq!(PrivilegeLevel::from_str("none"), Some(PrivilegeLevel::None));
-        assert_eq!(PrivilegeLevel::from_str("user"), Some(PrivilegeLevel::User));
+        assert_eq!(PrivilegeLevel::parse("none"), Some(PrivilegeLevel::None));
+        assert_eq!(PrivilegeLevel::parse("user"), Some(PrivilegeLevel::User));
         assert_eq!(
-            PrivilegeLevel::from_str("admin"),
+            PrivilegeLevel::parse("admin"),
             Some(PrivilegeLevel::Admin)
         );
-        assert_eq!(PrivilegeLevel::from_str("root"), Some(PrivilegeLevel::Root));
-        assert_eq!(PrivilegeLevel::from_str("invalid"), None);
+        assert_eq!(PrivilegeLevel::parse("root"), Some(PrivilegeLevel::Root));
+        assert_eq!(PrivilegeLevel::parse("invalid"), None);
     }
 
     #[test]

@@ -43,7 +43,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             let user = &args[2];
             let command = &args[3];
-            let level = match PrivilegeLevel::from_str(&args[4]) {
+            let level = match PrivilegeLevel::parse(&args[4]) {
                 Some(l) => l,
                 None => {
                     eprintln!("Invalid privilege level. Use: none, user, admin, root");
@@ -136,7 +136,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 eprintln!("Usage: {} set-default-level <level>", args[0]);
                 process::exit(1);
             }
-            let level = match PrivilegeLevel::from_str(&args[2]) {
+            let level = match PrivilegeLevel::parse(&args[2]) {
                 Some(l) => l,
                 None => {
                     eprintln!("Invalid privilege level");
