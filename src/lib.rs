@@ -382,11 +382,7 @@ impl PrivilegeManager {
         }
 
         // Check global require_password setting
-        if self.state.require_password {
-            return Ok(true);
-        }
-
-        Ok(false)
+        Ok(self.state.require_password)
     }
 
     /// Logs a command execution.
