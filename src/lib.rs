@@ -430,10 +430,7 @@ mod tests {
     fn test_privilege_level_parsing() {
         assert_eq!(PrivilegeLevel::parse("none"), Some(PrivilegeLevel::None));
         assert_eq!(PrivilegeLevel::parse("user"), Some(PrivilegeLevel::User));
-        assert_eq!(
-            PrivilegeLevel::parse("admin"),
-            Some(PrivilegeLevel::Admin)
-        );
+        assert_eq!(PrivilegeLevel::parse("admin"), Some(PrivilegeLevel::Admin));
         assert_eq!(PrivilegeLevel::parse("root"), Some(PrivilegeLevel::Root));
         assert_eq!(PrivilegeLevel::parse("invalid"), None);
     }
