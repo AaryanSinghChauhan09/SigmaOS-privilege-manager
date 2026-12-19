@@ -1,6 +1,6 @@
 ---
 name: sigmaos-privilege-manager-maintenance
-description: Maintain SigmaOS-privilege-manager (sigmaos): SigmaOS sigmaos-privilege-manager component
+description: "Maintain SigmaOS-privilege-manager (sigmaos): SigmaOS sigmaos-privilege-manager component"
 ---
 
 # SigmaOS-privilege-manager Maintenance & Parity Skill
