@@ -1,6 +1,6 @@
 # SigmaOS-privilege-manager
 
-SigmaOS sigmaos-privilege-manager component
+SigmaOS privilege manager for sudo/doas-like privilege escalation.
 
 ## Overview
 
