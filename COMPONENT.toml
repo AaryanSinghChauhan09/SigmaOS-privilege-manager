@@ -4,7 +4,7 @@ kind = "component"
 version = "0.1.0"
 license = "GPL-3.0-or-later"
 id = "sigmaos-privilege-manager"
-description = "SigmaOS sigmaos-privilege-manager component"
+description = "SigmaOS privilege manager for sudo/doas-like privilege escalation"
 
 [component.metadata]
 category = "sigmaos"
