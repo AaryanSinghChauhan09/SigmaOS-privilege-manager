@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS sigmaos-privilege-manager component
+- **Description:** SigmaOS privilege manager for sudo/doas-like privilege escalation
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `sigmaos-privilege-manager` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
