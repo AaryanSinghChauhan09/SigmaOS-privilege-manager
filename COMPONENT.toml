@@ -10,3 +10,6 @@ description = "SigmaOS privilege manager for sudo/doas-like privilege escalation
 category = "sigmaos"
 branch = "main"
 docs = "github-wiki"
+
+[maturity]
+status = "implemented"
