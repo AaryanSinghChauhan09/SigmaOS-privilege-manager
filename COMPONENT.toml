@@ -2,6 +2,7 @@
 name = "SigmaOS-privilege-manager"
 kind = "component"
 version = "0.1.0"
+language = "rust"
 license = "GPL-3.0-or-later"
 id = "sigmaos-privilege-manager"
 description = "SigmaOS privilege manager for sudo/doas-like privilege escalation"
@@ -17,3 +18,4 @@ depends_on = []
 
 [maturity]
 status = "Implemented"
+test_evidence = "component-ci workflow runs fmt/clippy/build/test"
