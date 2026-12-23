@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-privilege-manager` code, tests, manif
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Not declared in COMPONENT.toml |
-| **Provides** | None declared |
+| **Provides** | "sigmaos-privilege-manager" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
