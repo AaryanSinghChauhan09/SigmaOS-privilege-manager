@@ -2,7 +2,7 @@
 
 - **Description:** SigmaOS privilege manager for sudo/doas-like privilege escalation
 - **Kind:** component
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~839 non-empty LOC
 - **Tests:** `tests/` present
 - **Provides:** `sigmaos-privilege-manager`
