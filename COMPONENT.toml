@@ -16,4 +16,4 @@ provides = ["sigmaos-privilege-manager"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
